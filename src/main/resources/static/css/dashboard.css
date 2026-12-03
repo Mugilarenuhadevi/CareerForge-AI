@@ -1,0 +1,665 @@
+/* =====================================
+   DASHBOARD CSS
+   AI Resume Screening System
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#1e293b;
+    color:#fff;
+    overflow-y:auto;
+    box-shadow:3px 0 15px rgba(0,0,0,.2);
+}
+
+.sidebar h3{
+    text-align:center;
+    padding:25px;
+    font-weight:bold;
+    background:#0f172a;
+    margin:0;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.sidebar ul li a{
+    color:#fff;
+    display:block;
+    padding:18px 25px;
+    transition:.3s;
+    font-size:16px;
+    text-decoration:none;
+}
+
+.sidebar ul li a i{
+    width:30px;
+}
+
+.sidebar ul li:hover{
+    background:#2563eb;
+}
+
+.sidebar ul li.active{
+    background:#2563eb;
+}
+
+/* =====================================
+   MAIN
+===================================== */
+
+.main{
+    margin-left:250px;
+    padding:30px;
+}
+
+/* =====================================
+   TOP HEADER
+===================================== */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h2{
+    font-weight:bold;
+    color:#1e293b;
+}
+
+/* =====================================
+   PROFILE BUTTON
+===================================== */
+
+.profile{
+    position:relative;
+}
+
+.profile-button{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fff;
+    border:none;
+    border-radius:30px;
+    padding:7px 14px 7px 7px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.profile-button:hover{
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+    transform:translateY(-1px);
+}
+
+.profile-button .profile-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:19px;
+}
+
+.profile-button .profile-name{
+    font-weight:600;
+    color:#1e293b;
+    max-width:130px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.profile-button .arrow{
+    color:#64748b;
+    font-size:13px;
+}
+
+/* =====================================
+   PROFILE DROPDOWN
+===================================== */
+
+.profile-dropdown{
+    position:absolute;
+    right:0;
+    top:58px;
+    width:280px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 12px 35px rgba(0,0,0,.15);
+    padding:18px;
+    display:none;
+    z-index:1000;
+    border:1px solid #e5e7eb;
+}
+
+.profile-dropdown.show{
+    display:block;
+    animation:profileDrop .2s ease;
+}
+
+@keyframes profileDrop{
+
+    from{
+        opacity:0;
+        transform:translateY(-8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Profile Header */
+
+.profile-card-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-bottom:15px;
+    border-bottom:1px solid #eee;
+}
+
+.profile-card-icon{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+}
+
+.profile-card-header h5{
+    margin:0;
+    color:#1e293b;
+    font-weight:600;
+}
+
+.profile-card-header small{
+    color:#64748b;
+}
+
+/* Profile Details */
+
+.profile-details{
+    padding:15px 0;
+}
+
+.profile-detail{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    color:#475569;
+    font-size:14px;
+}
+
+.profile-detail i{
+    width:20px;
+    color:#2563eb;
+}
+
+/* Logout */
+
+.logout-btn{
+    width:100%;
+    border:none;
+    background:#fee2e2;
+    color:#dc2626;
+    padding:10px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+    color:#fff;
+}
+
+.logout-btn i{
+    margin-right:7px;
+}
+
+/* =====================================
+   OLD PROFILE SUPPORT
+===================================== */
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
+
+.dashboard-card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    transition:.3s;
+    margin-bottom:25px;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-5px);
+}
+
+.dashboard-card h5{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.dashboard-card h2{
+    color:#2563eb;
+    font-size:36px;
+}
+
+/* =====================================
+   GENERAL CARDS
+===================================== */
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.card h4{
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn-primary{
+    background:#2563eb;
+    border:none;
+    border-radius:8px;
+    padding:10px 20px;
+}
+
+.btn-success{
+    border-radius:8px;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 8px rgba(37,99,235,.3);
+    border-color:#2563eb;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+table{
+    width:100%;
+}
+
+table th{
+    background:#2563eb;
+    color:#fff;
+    padding:15px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+/* =====================================
+   PROGRESS BARS
+===================================== */
+
+.progress{
+    height:12px;
+    border-radius:20px;
+    background:#e5e7eb;
+    overflow:hidden;
+}
+
+.progress-bar{
+    background:#2563eb;
+    border-radius:20px;
+}
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stat-box{
+    background:#ffffff;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-box:hover{
+    transform:translateY(-5px);
+}
+
+.stat-box h1{
+    color:#2563eb;
+    font-size:42px;
+    font-weight:bold;
+}
+
+.stat-box h5{
+    color:#666;
+}
+
+/* =====================================
+   CHART
+===================================== */
+
+.chart-card{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+canvas{
+    width:100%!important;
+    height:350px!important;
+}
+
+/* =====================================
+   REPORT
+===================================== */
+
+.report-card{
+    background:#fff;
+    border-left:6px solid #2563eb;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* =====================================
+   INTERVIEW
+===================================== */
+
+.question-box{
+    background:#eef4ff;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    border-left:5px solid #2563eb;
+}
+
+.answer-box{
+    margin-top:15px;
+}
+
+textarea{
+    resize:none;
+}
+
+/* =====================================
+   ROADMAP
+===================================== */
+
+.timeline{
+    border-left:4px solid #2563eb;
+    margin-left:20px;
+    padding-left:25px;
+}
+
+.timeline-item{
+    margin-bottom:30px;
+    position:relative;
+}
+
+.timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-35px;
+    top:5px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#2563eb;
+}
+
+/* =====================================
+   SKILLS
+===================================== */
+
+.skill{
+    display:inline-block;
+    background:#2563eb;
+    color:#fff;
+    padding:8px 15px;
+    border-radius:25px;
+    margin:5px;
+    font-size:14px;
+}
+
+/* =====================================
+   SCORE COLORS
+===================================== */
+
+.high-score{
+    color:#16a34a;
+}
+
+.medium-score{
+    color:#f59e0b;
+}
+
+.low-score{
+    color:#ef4444;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#666;
+    padding:20px;
+}
+
+/* =====================================
+   HOVER EFFECTS
+===================================== */
+
+.card,
+.chart-card,
+.report-card{
+    transition:.3s;
+}
+
+.card:hover,
+.chart-card:hover,
+.report-card:hover{
+    transform:translateY(-4px);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+.fade{
+    animation:fade .8s;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+.slide{
+    animation:slide .7s;
+}
+
+@keyframes slide{
+
+    from{
+        transform:translateY(25px);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+}
+
+/* =====================================
+   UTILITY
+===================================== */
+
+.text-blue{
+    color:#2563eb;
+}
+
+.bg-blue{
+    background:#2563eb;
+    color:#fff;
+}
+
+.round{
+    border-radius:15px;
+}
+
+.shadow{
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.mt-30{
+    margin-top:30px;
+}
+
+.mb-30{
+    margin-bottom:30px;
+}
+
+/* =====================================
+   PROFILE CARD
+===================================== */
+
+.profile-card{
+    border-radius:12px;
+    border:1px solid #ddd;
+    background:#ffffff;
+}
+
+.profile-card h4{
+    margin-bottom:4px;
+    font-weight:600;
+}
+
+.profile-card p{
+    color:#666;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:210px;
+    }
+
+    .main{
+        margin-left:210px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .profile-button .profile-name{
+        display:none;
+    }
+
+    .profile-dropdown{
+        right:0;
+        width:260px;
+    }
+
+}

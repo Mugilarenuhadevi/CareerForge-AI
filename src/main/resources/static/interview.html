@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interviewer</title>
+
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #111827;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #d1d5db !important;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .page-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .question-card h5 {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .question-card p {
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .question-card button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .question-card button:hover {
+            background: #1d4ed8;
+        }
+
+        .selected-question {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .score-box {
+            background: #111827;
+            color: white;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .feedback-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-card {
+            display: none;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+    </style>
+
+<script src="js/auth.js"></script>
+<script>Auth.requireRole(['USER']);</script>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="dashboard.html">
+
+            AI Career Assistant
+
+        </a>
+
+
+        <div>
+
+            <a class="nav-link d-inline-block"
+               href="dashboard.html">
+
+                Dashboard
+
+            </a>
+
+            <a class="nav-link d-inline-block"
+               href="resume.html">
+
+                Resume
+
+            </a>
+
+            <a class="nav-link d-inline-block"
+               href="jobs.html">
+
+                Jobs
+
+            </a>
+
+            <a class="nav-link d-inline-block"
+               href="interview.html">
+
+                Interview
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<div class="container py-5">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="text-center mb-4">
+
+        <h1 class="page-title">
+
+            AI Mock Interview
+
+        </h1>
+
+        <p class="subtitle">
+
+            Practice technical interviews using AI
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         SKILLS SECTION
+    ================================================== -->
+
+    <div class="main-card">
+
+        <h4 class="mb-3">
+
+            1. Enter Your Skills
+
+        </h4>
+
+
+        <label
+                for="skills"
+                class="form-label">
+
+            Skills
+
+        </label>
+
+
+        <input
+                type="text"
+                id="skills"
+                class="form-control"
+                placeholder="Example: Java, Spring Boot, MySQL, HTML, CSS, JavaScript">
+
+
+        <div class="mt-3">
+
+            <button
+                    type="button"
+                    id="generateQuestions"
+                    class="btn btn-primary">
+
+                Generate Interview Questions
+
+            </button>
+
+        </div>
+
+
+        <!-- Loading -->
+
+        <div
+                id="questionLoading"
+                class="loading">
+
+            <div
+                    class="spinner-border text-primary"
+                    role="status">
+
+            </div>
+
+            <p class="mt-2">
+
+                AI is generating your interview questions...
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         QUESTIONS SECTION
+    ================================================== -->
+
+    <div class="main-card">
+
+        <h4 class="mb-3">
+
+            2. Interview Questions
+
+        </h4>
+
+
+        <div id="questions">
+
+            <p class="text-muted">
+
+                Enter your skills and click
+                "Generate Interview Questions".
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         ANSWER SECTION
+    ================================================== -->
+
+    <div class="main-card">
+
+        <h4 class="mb-3">
+
+            3. Answer the Question
+
+        </h4>
+
+
+        <!-- Selected Question -->
+
+        <div
+                id="selectedQuestion"
+                class="selected-question">
+
+            Please select a question above.
+
+        </div>
+
+
+        <label
+                for="answer"
+                class="form-label">
+
+            Your Answer
+
+        </label>
+
+
+        <textarea
+                id="answer"
+                class="form-control"
+                rows="7"
+                placeholder="Type your answer here..."></textarea>
+
+
+        <div class="mt-3">
+
+            <button
+                    type="button"
+                    id="submitAnswer"
+                    class="btn btn-success">
+
+                Submit Answer
+
+            </button>
+
+        </div>
+
+
+        <!-- Answer Loading -->
+
+        <div
+                id="answerLoading"
+                class="loading">
+
+            <div
+                    class="spinner-border text-success"
+                    role="status">
+
+            </div>
+
+            <p class="mt-2">
+
+                AI is evaluating your answer...
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         EVALUATION RESULT
+    ================================================== -->
+
+    <div
+            id="evaluationSection"
+            class="main-card">
+
+        <h4 class="mb-4">
+
+            4. AI Evaluation
+
+        </h4>
+
+
+        <div class="row g-4">
+
+
+            <!-- Score -->
+
+            <div class="col-md-4">
+
+                <div class="score-box">
+
+                    <h6>
+
+                        Question Score
+
+                    </h6>
+
+                    <div
+                            id="interviewScore"
+                            class="score-value">
+
+                        0/10
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Feedback -->
+
+            <div class="col-md-8">
+
+                <h5>
+
+                    AI Feedback
+
+                </h5>
+
+
+                <div
+                        id="feedback"
+                        class="feedback-box">
+
+                    Submit an answer to receive
+                    AI feedback.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         OVERALL RESULT
+    ================================================== -->
+
+    <div
+            id="resultSection"
+            class="main-card result-card">
+
+        <h4 class="mb-4">
+
+            5. Interview Performance
+
+        </h4>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="score-box">
+
+                    <h6>
+
+                        Average Score
+
+                    </h6>
+
+                    <div
+                            id="averageScore"
+                            class="score-value">
+
+                        0
+
+                    </div>
+
+                    <small>
+
+                        out of 10
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="main-card text-center mb-0">
+
+                    <h6>
+
+                        Performance
+
+                    </h6>
+
+                    <h3
+                            id="performance">
+
+                        -
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="main-card text-center mb-0">
+
+                    <h6>
+
+                        Questions Answered
+
+                    </h6>
+
+                    <h3
+                            id="totalQuestions">
+
+                        0
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-4">
+
+            <h5>
+
+                Overall Feedback
+
+            </h5>
+
+
+            <div
+                    id="overallFeedback"
+                    class="feedback-box">
+
+                -
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    // =====================================================
+    // GLOBAL VARIABLES
+    // =====================================================
+
+    let selectedQuestionId = null;
+
+    let selectedQuestionText = "";
+
+
+
+    // =====================================================
+    // PAGE LOAD
+    // =====================================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const generateButton =
+                document.getElementById(
+                    "generateQuestions"
+                );
+
+
+            const submitButton =
+                document.getElementById(
+                    "submitAnswer"
+                );
+
+
+            if (generateButton) {
+
+                generateButton.addEventListener(
+                    "click",
+                    generateInterview
+                );
+
+            }
+
+
+            if (submitButton) {
+
+                submitButton.addEventListener(
+                    "click",
+                    submitAnswer
+                );
+
+            }
+
+        }
+    );
+
+
+
+    // =====================================================
+    // GENERATE QUESTIONS
+    // =====================================================
+
+    async function generateInterview() {
+
+
+        const skillsInput =
+            document.getElementById(
+                "skills"
+            );
+
+
+        const skills =
+            skillsInput.value.trim();
+
+
+        if (skills === "") {
+
+            alert(
+                "Please Enter Your Skills"
+            );
+
+            return;
+        }
+
+
+        // Show loading
+
+        document.getElementById(
+            "questionLoading"
+        ).style.display = "block";
+
+
+        const questionsContainer =
+            document.getElementById(
+                "questions"
+            );
+
+
+        questionsContainer.innerHTML = "";
+
+
+        // =================================================
+        // GET USER
+        // =================================================
+
+        let user = null;
+
+
+        try {
+
+            user =
+                JSON.parse(
+                    localStorage.getItem(
+                        "user"
+                    )
+                );
+
+        }
+        catch (error) {
+
+            console.error(
+                "User data error:",
+                error
+            );
+
+        }
+
+
+        const userId =
+            user && user.id
+                ? user.id
+                : null;
+
+
+        // =================================================
+        // GET RESUME ID
+        // =================================================
+
+        let resumeId = null;
+
+
+        const storedResumeId =
+            localStorage.getItem(
+                "resumeId"
+            );
+
+
+        if (storedResumeId) {
+
+            resumeId =
+                Number(
+                    storedResumeId
+                );
+
+        }
+
+
+        console.log(
+            "=============================="
+        );
+
+        console.log(
+            "GENERATING INTERVIEW"
+        );
+
+        console.log(
+            "Skills:",
+            skills
+        );
+
+        console.log(
+            "User ID:",
+            userId
+        );
+
+        console.log(
+            "Resume ID:",
+            resumeId
+        );
+
+        console.log(
+            "=============================="
+        );
+
+
+        try {
+
+
+            // =================================================
+            // IMPORTANT:
+            // CORRECT BACKEND ENDPOINT
+            // =================================================
+
+            const response =
+                await fetch(
+                    "/interview/questions",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                skills:
+                                skills,
+
+                                userId:
+                                userId,
+
+                                resumeId:
+                                resumeId
+
+                            })
+
+                    }
+                );
+
+
+            console.log(
+                "Interview response status:",
+                response.status
+            );
+
+
+            // =================================================
+            // ERROR
+            // =================================================
+
+            if (!response.ok) {
+
+                const errorText =
+                    await response.text();
+
+
+                console.error(
+                    "Backend error:",
+                    errorText
+                );
+
+
+                throw new Error(
+                    "Question generation failed. Status: "
+                    + response.status
+                );
+
+            }
+
+
+            // =================================================
+            // GET QUESTIONS
+            // =================================================
+
+            const questions =
+                await response.json();
+
+
+            console.log(
+                "Generated Questions:",
+                questions
+            );
+
+
+            if (
+                !questions ||
+                questions.length === 0
+            ) {
+
+                questionsContainer.innerHTML = `
+
+                <div class="alert alert-warning">
+
+                    No interview questions were generated.
+                    Please try again.
+
+                </div>
+
+            `;
+
+                return;
+            }
+
+
+            // =================================================
+            // DISPLAY QUESTIONS
+            // =================================================
+
+            questions.forEach(
+                function (
+                    question,
+                    index
+                ) {
+
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    card.className =
+                        "question-card";
+
+
+                    const title =
+                        document.createElement(
+                            "h5"
+                        );
+
+
+                    title.textContent =
+                        "Question "
+                        + (index + 1);
+
+
+                    const questionText =
+                        document.createElement(
+                            "p"
+                        );
+
+
+                    questionText.textContent =
+                        question.questionText;
+
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    button.type =
+                        "button";
+
+
+                    button.textContent =
+                        "Answer This Question";
+
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            selectQuestion(
+                                question.id,
+                                question.questionText
+                            );
+
+                        }
+                    );
+
+
+                    card.appendChild(
+                        title
+                    );
+
+
+                    card.appendChild(
+                        questionText
+                    );
+
+
+                    card.appendChild(
+                        button
+                    );
+
+
+                    questionsContainer.appendChild(
+                        card
+                    );
+
+                }
+            );
+
+
+            alert(
+                "Interview Questions Generated Successfully!"
+            );
+
+        }
+        catch (error) {
+
+
+            console.error(
+                "Question generation failed:",
+                error
+            );
+
+
+            alert(
+                "Error Generating Interview Questions"
+            );
+
+        }
+        finally {
+
+
+            document.getElementById(
+                "questionLoading"
+            ).style.display =
+                "none";
+
+        }
+
+    }
+
+
+
+    // =====================================================
+    // SELECT QUESTION
+    // =====================================================
+
+    function selectQuestion(
+        questionId,
+        questionText
+    ) {
+
+
+        selectedQuestionId =
+            questionId;
+
+
+        selectedQuestionText =
+            questionText;
+
+
+        const selectedQuestion =
+            document.getElementById(
+                "selectedQuestion"
+            );
+
+
+        selectedQuestion.textContent =
+            questionText;
+
+
+        const answer =
+            document.getElementById(
+                "answer"
+            );
+
+
+        answer.value = "";
+
+
+        answer.focus();
+
+
+        console.log(
+            "Selected Question ID:",
+            questionId
+        );
+
+    }
+
+
+
+    // =====================================================
+    // SUBMIT ANSWER
+    // =====================================================
+
+    async function submitAnswer() {
+
+
+        if (!selectedQuestionId) {
+
+            alert(
+                "Please select a question first."
+            );
+
+            return;
+        }
+
+
+        const answerElement =
+            document.getElementById(
+                "answer"
+            );
+
+
+        const answer =
+            answerElement.value.trim();
+
+
+        if (answer === "") {
+
+            alert(
+                "Please Enter Your Answer"
+            );
+
+            return;
+        }
+
+
+        // =================================================
+        // GET USER
+        // =================================================
+
+        let user = null;
+
+
+        try {
+
+            user =
+                JSON.parse(
+                    localStorage.getItem(
+                        "user"
+                    )
+                );
+
+        }
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+        }
+
+
+        const userId =
+            user && user.id
+                ? user.id
+                : null;
+
+
+        document.getElementById(
+            "answerLoading"
+        ).style.display =
+            "block";
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    "/interview/evaluate",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                questionId:
+                                selectedQuestionId,
+
+                                userId:
+                                userId,
+
+                                question:
+                                selectedQuestionText,
+
+                                answer:
+                                answer
+
+                            })
+
+                    }
+                );
+
+
+            console.log(
+                "Evaluation status:",
+                response.status
+            );
+
+
+            if (!response.ok) {
+
+                const errorText =
+                    await response.text();
+
+
+                console.error(
+                    "Evaluation error:",
+                    errorText
+                );
+
+
+                throw new Error(
+                    "Evaluation failed"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Evaluation result:",
+                data
+            );
+
+
+            // =================================================
+            // SCORE
+            // =================================================
+
+            document.getElementById(
+                "interviewScore"
+            ).textContent =
+                (data.score ?? 0)
+                + "/10";
+
+
+            // =================================================
+            // FEEDBACK
+            // =================================================
+
+            document.getElementById(
+                "feedback"
+            ).textContent =
+                data.feedback ||
+                "No feedback available.";
+
+
+            // Show evaluation
+
+            document.getElementById(
+                "evaluationSection"
+            ).style.display =
+                "block";
+
+
+            // =================================================
+            // LOAD OVERALL RESULT
+            // =================================================
+
+            if (userId) {
+
+                await loadInterviewResult(
+                    userId
+                );
+
+            }
+
+
+            alert(
+                "Answer Evaluated Successfully!"
+            );
+
+        }
+        catch (error) {
+
+
+            console.error(
+                "Answer evaluation error:",
+                error
+            );
+
+
+            alert(
+                "Error Evaluating Answer"
+            );
+
+        }
+        finally {
+
+
+            document.getElementById(
+                "answerLoading"
+            ).style.display =
+                "none";
+
+        }
+
+    }
+
+
+
+    // =====================================================
+    // LOAD INTERVIEW RESULT
+    // =====================================================
+
+    async function loadInterviewResult(
+        userId
+    ) {
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    "/interview/result/"
+                    + userId
+                );
+
+
+            if (!response.ok) {
+
+                console.error(
+                    "Unable to load interview result"
+                );
+
+                return;
+            }
+
+
+            const result =
+                await response.json();
+
+
+            console.log(
+                "Interview Result:",
+                result
+            );
+
+
+            // =================================================
+            // DISPLAY RESULT
+            // =================================================
+
+            document.getElementById(
+                "averageScore"
+            ).textContent =
+                result.averageScore ?? 0;
+
+
+            document.getElementById(
+                "performance"
+            ).textContent =
+                result.performance || "-";
+
+
+            document.getElementById(
+                "totalQuestions"
+            ).textContent =
+                result.totalQuestions ?? 0;
+
+
+            document.getElementById(
+                "overallFeedback"
+            ).textContent =
+                result.feedback || "-";
+
+
+            document.getElementById(
+                "resultSection"
+            ).style.display =
+                "block";
+
+        }
+        catch (error) {
+
+            console.error(
+                "Result loading error:",
+                error
+            );
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

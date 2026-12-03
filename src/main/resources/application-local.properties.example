@@ -1,0 +1,5 @@
+# Copy to application-local.properties (it is gitignored) and fill in.
+spring.datasource.password=YOUR_MYSQL_PASSWORD
+app.jwt.secret=PUT_A_RANDOM_STRING_OF_AT_LEAST_32_CHARACTERS_HERE
+app.admin.email=admin@example.com
+app.admin.password=ChangeMe123

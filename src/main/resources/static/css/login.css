@@ -1,0 +1,156 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    overflow:hidden;
+}
+
+.left-panel{
+    background:linear-gradient(135deg,#2563eb,#4f46e5,#7c3aed);
+    color:white;
+}
+
+.left-panel i{
+    font-size:90px;
+    animation:float 3s infinite ease-in-out;
+}
+
+.left-panel h1{
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.left-panel p{
+    font-size:17px;
+    opacity:.9;
+    width:80%;
+    margin:auto;
+    line-height:30px;
+}
+
+.login-card{
+
+    width:420px;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+    transition:.3s;
+}
+
+.login-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+
+}
+
+.login-card h2{
+
+    color:#2563eb;
+
+    font-weight:700;
+
+}
+
+.form-control{
+
+    height:50px;
+
+    border-radius:10px;
+
+}
+
+.form-control:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+
+}
+
+.btn-primary{
+
+    height:50px;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    border:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.02);
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:#2563eb;
+
+    font-weight:600;
+
+}
+
+a:hover{
+
+    color:#1d4ed8;
+
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+@media(max-width:992px){
+
+    .left-panel{
+
+        display:none !important;
+
+    }
+
+    .login-card{
+
+        width:90%;
+
+    }
+
+}

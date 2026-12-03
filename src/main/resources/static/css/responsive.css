@@ -1,0 +1,363 @@
+/* ==========================================
+   Responsive CSS
+   AI Resume Screening System
+========================================== */
+
+/* Large Devices */
+
+@media (max-width:1200px){
+
+    .container-fluid{
+        padding:20px;
+    }
+
+    .card{
+        margin-bottom:20px;
+    }
+
+}
+
+/* Tablets */
+
+@media (max-width:992px){
+
+    .sidebar{
+
+        width:80px;
+
+    }
+
+    .sidebar h3{
+
+        display:none;
+
+    }
+
+    .sidebar ul li a{
+
+        font-size:0;
+
+        text-align:center;
+
+    }
+
+    .sidebar ul li a i{
+
+        font-size:20px;
+
+        margin-right:0;
+
+    }
+
+    .main{
+
+        margin-left:80px;
+
+    }
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+/* Small Tablets */
+
+@media (max-width:768px){
+
+    .main{
+
+        margin-left:0;
+
+        padding:15px;
+
+    }
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+    .sidebar ul{
+
+        display:flex;
+
+        overflow-x:auto;
+
+        white-space:nowrap;
+
+    }
+
+    .sidebar ul li{
+
+        flex:0 0 auto;
+
+    }
+
+    .sidebar ul li a{
+
+        font-size:14px;
+
+        padding:15px;
+
+    }
+
+    .topbar{
+
+        flex-direction:column;
+
+    }
+
+    .card{
+
+        margin-bottom:20px;
+
+    }
+
+    .row{
+
+        display:block;
+
+    }
+
+    .col-md-3,
+    .col-md-4,
+    .col-md-6,
+    .col-md-8{
+
+        width:100%;
+
+        max-width:100%;
+
+    }
+
+    .stat-card{
+
+        margin-bottom:20px;
+
+    }
+
+    .chart-container{
+
+        height:300px;
+
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width:576px){
+
+    body{
+
+        font-size:14px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    h3{
+
+        font-size:20px;
+
+    }
+
+    h4{
+
+        font-size:18px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        margin-top:10px;
+
+    }
+
+    .form-control{
+
+        font-size:14px;
+
+    }
+
+    .card{
+
+        padding:15px;
+
+    }
+
+    .table{
+
+        font-size:13px;
+
+    }
+
+    canvas{
+
+        width:100%!important;
+
+        height:auto!important;
+
+    }
+
+}
+
+/* Extra Small */
+
+@media (max-width:400px){
+
+    .sidebar ul li a{
+
+        padding:10px;
+
+    }
+
+    .card{
+
+        padding:10px;
+
+    }
+
+    .btn{
+
+        font-size:14px;
+
+    }
+
+    .form-control{
+
+        padding:10px;
+
+    }
+
+}
+
+/* Landscape Phones */
+
+@media (max-height:500px){
+
+    .sidebar{
+
+        overflow-y:auto;
+
+    }
+
+}
+
+/* Images */
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+/* Tables */
+
+.table-responsive{
+
+    overflow-x:auto;
+
+}
+
+/* Dashboard Cards */
+
+@media (max-width:768px){
+
+    .dashboard-card{
+
+        margin-bottom:20px;
+
+    }
+
+}
+
+/* Progress */
+
+.progress{
+
+    height:12px;
+
+}
+
+@media (max-width:576px){
+
+    .progress{
+
+        height:10px;
+
+    }
+
+}
+
+/* Footer */
+
+@media (max-width:768px){
+
+    footer{
+
+        text-align:center;
+
+        padding:15px;
+
+    }
+
+}
+
+/* Utility */
+
+.hide-mobile{
+
+    display:block;
+
+}
+
+@media (max-width:768px){
+
+    .hide-mobile{
+
+        display:none;
+
+    }
+
+}
+
+.show-mobile{
+
+    display:none;
+
+}
+
+@media (max-width:768px){
+
+    .show-mobile{
+
+        display:block;
+
+    }
+
+}

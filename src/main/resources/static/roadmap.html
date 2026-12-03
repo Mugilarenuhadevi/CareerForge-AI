@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+<script src="js/auth.js"></script>
+<script>Auth.requireRole(['USER']);</script>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h3>AI Resume</h3>
+
+    <ul>
+
+        <li><a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li><a href="resume.html"><i class="fa fa-file"></i> Resume</a></li>
+        <li><a href="github.html"><i class="fab fa-github"></i> GitHub Review</a></li>
+        <li><a href="portfolio.html"><i class="fa fa-globe"></i> Portfolio</a></li>
+        <li class="active"><a href="roadmap.html"><i class="fa fa-road"></i> Career Roadmap</a></li>
+        <li><a href="jobs.html"><i class="fa fa-briefcase"></i> Job Recommendation</a></li>
+        <li><a href="interview.html"><i class="fa fa-user-tie"></i> Interview</a></li>
+        <li><a href="report.html"><i class="fa fa-chart-line"></i> Reports</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="container-fluid">
+
+        <h2 class="mt-4">
+
+            Career Roadmap
+
+        </h2>
+
+        <div class="card p-4 mt-4">
+
+            <h4>Enter Your Skills</h4>
+
+            <form id="roadmapForm">
+
+                <input
+                        type="text"
+                        id="skills"
+                        class="form-control"
+                        placeholder="Java, Spring Boot, HTML, CSS, MySQL">
+
+                <button class="btn btn-primary mt-3">
+
+                    Generate Roadmap
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="row mt-4">
+
+            <div class="col-md-4">
+
+                <div class="card p-4">
+
+                    <h4>30 Days</h4>
+
+                    <p id="day30">
+
+                        Waiting...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card p-4">
+
+                    <h4>60 Days</h4>
+
+                    <p id="day60">
+
+                        Waiting...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card p-4">
+
+                    <h4>90 Days</h4>
+
+                    <p id="day90">
+
+                        Waiting...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card mt-4 p-4">
+
+            <h4>Recommended Projects</h4>
+
+            <div id="projects">
+
+                No Projects
+
+            </div>
+
+        </div>
+
+        <div class="card mt-4 p-4">
+
+            <h4>Recommended Courses</h4>
+
+            <div id="courses">
+
+                No Courses
+
+            </div>
+
+        </div>
+
+        <div class="card mt-4 p-4">
+
+            <h4>Certifications</h4>
+
+            <div id="certifications">
+
+                No Certifications
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/roadmap.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

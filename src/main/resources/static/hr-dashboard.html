@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HR Dashboard - AI Resume</title>
+
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            rel="stylesheet">
+
+    <!-- HR Dashboard CSS -->
+    <link rel="stylesheet"
+          href="css/hr-dashboard.css">
+
+<script src="js/auth.js"></script>
+<script>Auth.requireRole(['HR']);</script>
+</head>
+
+
+<body>
+
+
+<!-- ===================================================== -->
+<!-- SIDEBAR -->
+<!-- ===================================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-user-tie"></i>
+
+        <span>AI Resume</span>
+
+    </div>
+
+
+    <div class="role">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        HR PANEL
+
+    </div>
+
+
+    <ul class="menu">
+
+
+        <!-- DASHBOARD -->
+
+        <li class="active">
+
+            <a href="hr-dashboard.html">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+
+        <!-- CANDIDATES -->
+
+        <li>
+
+            <a href="#candidates">
+
+                <i class="fa-solid fa-users"></i>
+
+                Candidates
+
+            </a>
+
+        </li>
+
+
+        <!-- JOBS -->
+
+        <li>
+
+            <a href="#jobs">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                Jobs
+
+            </a>
+
+        </li>
+
+
+        <!-- REPORTS -->
+
+        <li>
+
+            <a href="#reports">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Reports
+
+            </a>
+
+        </li>
+
+
+        <!-- SETTINGS -->
+
+        <li>
+
+            <a href="#settings">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+
+        <!-- LOGOUT -->
+
+        <li class="logout">
+
+            <a href="#"
+               id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+
+    </ul>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- MAIN CONTENT -->
+<!-- ===================================================== -->
+
+<div class="main">
+
+
+    <!-- ================================================= -->
+    <!-- TOP BAR -->
+    <!-- ================================================= -->
+
+    <div class="topbar">
+
+
+        <div>
+
+            <h2>
+                HR Dashboard
+            </h2>
+
+            <p>
+                Manage candidates and recruitment
+            </p>
+
+        </div>
+
+
+
+        <!-- HR PROFILE -->
+
+        <div class="profile">
+
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong id="hrName">
+
+                    HR
+
+                </strong>
+
+
+                <small id="hrEmail">
+
+                    hr@example.com
+
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- STATISTICS -->
+    <!-- ================================================= -->
+
+    <div class="stats">
+
+
+        <!-- TOTAL CANDIDATES -->
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon blue">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Total Candidates
+                </span>
+
+
+                <h3 id="totalCandidates">
+
+                    0
+
+                </h3>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- PENDING -->
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon orange">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Pending
+                </span>
+
+
+                <h3 id="pendingCandidates">
+
+                    0
+
+                </h3>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SHORTLISTED -->
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon green">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Shortlisted
+                </span>
+
+
+                <h3 id="shortlistedCandidates">
+
+                    0
+
+                </h3>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- REJECTED -->
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon red">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Rejected
+                </span>
+
+
+                <h3 id="rejectedCandidates">
+
+                    0
+
+                </h3>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- TOP CANDIDATES -->
+    <!-- ================================================= -->
+
+    <div class="content-card"
+         id="candidates">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+                <h4>
+                    Top Candidates
+                </h4>
+
+
+                <p>
+                    Candidates ranked by resume-job match score
+                </p>
+
+            </div>
+
+
+
+            <button
+                    class="refresh-btn"
+                    onclick="loadDashboard()">
+
+
+                <i class="fa-solid fa-rotate"></i>
+
+                Refresh
+
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CANDIDATE TABLE -->
+
+        <div class="table-responsive">
+
+
+            <table class="candidate-table">
+
+
+                <thead>
+
+
+                <tr>
+
+                    <th>
+                        #
+                    </th>
+
+
+                    <th>
+                        Candidate
+                    </th>
+
+
+                    <th>
+                        Email
+                    </th>
+
+
+                    <th>
+                        Match Score
+                    </th>
+
+
+                    <th>
+                        Status
+                    </th>
+
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+
+                </thead>
+
+
+
+                <tbody id="candidateTableBody">
+
+
+                <tr>
+
+
+                    <td
+                            colspan="6"
+                            class="loading">
+
+
+                        Loading candidates...
+
+
+                    </td>
+
+
+                </tr>
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- JOB MANAGEMENT -->
+    <!-- ================================================= -->
+
+    <div class="content-card"
+         id="jobs">
+
+
+        <!-- JOB HEADER -->
+
+        <div class="card-header">
+
+
+            <div>
+
+
+                <h4>
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    Job Management
+
+                </h4>
+
+
+                <p>
+
+                    Create and manage recruitment opportunities
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- POST NEW JOB -->
+        <!-- ================================================= -->
+
+        <div class="post-job-box">
+
+
+            <h5>
+
+
+                <i class="fa-solid fa-plus-circle"></i>
+
+                Post New Job
+
+
+            </h5>
+
+
+            <p class="text-muted">
+
+                Add a new job opening for candidates.
+
+            </p>
+
+
+
+            <form id="jobForm">
+
+
+                <!-- JOB TITLE + COMPANY -->
+
+                <div class="row">
+
+
+                    <!-- JOB TITLE -->
+
+                    <div class="col-md-6 mb-3">
+
+
+                        <label
+                                for="jobTitle"
+                                class="form-label">
+
+
+                            Job Title
+
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="jobTitle"
+                                class="form-control"
+                                placeholder="Example: Java Backend Developer"
+                                required>
+
+
+                    </div>
+
+
+
+                    <!-- COMPANY -->
+
+                    <div class="col-md-6 mb-3">
+
+
+                        <label
+                                for="company"
+                                class="form-label">
+
+
+                            Company
+
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="company"
+                                class="form-control"
+                                placeholder="Example: TCS"
+                                required>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REQUIRED SKILLS -->
+
+                <div class="mb-3">
+
+
+                    <label
+                            for="requiredSkills"
+                            class="form-label">
+
+
+                        Required Skills
+
+
+                    </label>
+
+
+                    <input
+                            type="text"
+                            id="requiredSkills"
+                            class="form-control"
+                            placeholder="Java, Spring Boot, MySQL, REST API"
+                            required>
+
+
+                    <small class="text-muted">
+
+                        Separate multiple skills using commas.
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- MINIMUM SCORE -->
+
+                <div class="mb-3">
+
+
+                    <label
+                            for="minimumScore"
+                            class="form-label">
+
+
+                        Minimum Match Score
+
+
+                    </label>
+
+
+                    <input
+                            type="number"
+                            id="minimumScore"
+                            class="form-control"
+                            min="0"
+                            max="100"
+                            value="70"
+                            required>
+
+
+                    <small class="text-muted">
+
+                        Enter a value between 0 and 100.
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                        type="submit"
+                        class="btn btn-primary">
+
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Post Job
+
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- AVAILABLE / POSTED JOBS -->
+        <!-- ================================================= -->
+
+        <div class="jobs-list-section">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+
+                    <h4>
+
+                        Posted Jobs
+
+                    </h4>
+
+
+                    <p>
+
+                        Jobs currently available in the system
+
+                    </p>
+
+
+                </div>
+
+
+
+                <button
+                        class="refresh-btn"
+                        onclick="loadJobs()">
+
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    Refresh
+
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- JOB CARDS -->
+
+            <div
+                    id="jobList"
+                    class="job-grid">
+
+
+                <p class="loading">
+
+                    Loading jobs...
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- REPORT SECTION -->
+    <!-- ================================================= -->
+
+    <div class="content-card"
+         id="reports">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+
+                <h4>
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Recruitment Overview
+
+                </h4>
+
+
+                <p>
+
+                    Current recruitment statistics
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="report-box">
+
+
+            <!-- TOTAL -->
+
+            <div>
+
+
+                <span>
+
+                    Total Applications
+
+                </span>
+
+
+                <strong id="reportTotal">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- SHORTLISTED -->
+
+            <div>
+
+
+                <span>
+
+                    Shortlisted
+
+                </span>
+
+
+                <strong id="reportShortlisted">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- REJECTED -->
+
+            <div>
+
+
+                <span>
+
+                    Rejected
+
+                </span>
+
+
+                <strong id="reportRejected">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- PENDING -->
+
+            <div>
+
+
+                <span>
+
+                    Pending
+
+                </span>
+
+
+                <strong id="reportPending">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- SETTINGS SECTION -->
+    <!-- ================================================= -->
+
+    <div class="content-card"
+         id="settings">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+
+                <h4>
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    HR Settings
+
+                </h4>
+
+
+                <p>
+
+                    HR account information
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="settings-box">
+
+
+            <p>
+
+                <strong>
+                    Role:
+                </strong>
+
+                HR / Recruiter
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Account:
+                </strong>
+
+                <span id="settingsEmail">
+
+                    hr@example.com
+
+                </span>
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ===================================================== -->
+
+<script src="js/hr-dashboard.js"></script>
+
+
+</body>
+
+</html>
